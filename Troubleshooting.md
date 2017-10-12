@@ -2,5 +2,5 @@ This application records key input parameters and results to a log.txt file usin
 
 ## Known Issues
 
-* [Dynamic jaw plans are not supported](https://github.com/mwgeurts/checktomo/issues/17) Work is underway to add this feature soon.
-* [Legacy patient archives are not supported](https://github.com/mwgeurts/checktomo/issues/15) Patient archives from TomoTherapy software version 2.0 and earlier will not load in this tool.
+* [Dynamic jaw plans are not supported](https://github.com/mwgeurts/checktomo/issues/17)<br>Work is underway to add this feature soon.
+* [Legacy patient archives are not supported](https://github.com/mwgeurts/checktomo/issues/15)<br>Patient archives from TomoTherapy software version 2.0 and earlier will not load in this tool.
