@@ -5,6 +5,7 @@
 * [[Installation and Use]]
 * [[Dose Calculator Runtime Requirements]]
   * [[Image Input Format]]
+  * [[Plan Input Format]]
   * [[Optional Inputs]]
 * [[Software Compatibility]]
 * [[Troubleshooting]]
