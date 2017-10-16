@@ -12,6 +12,10 @@ Upon successful completion, the `CheckTomoDose` function will return a dose stru
 
 Furthermore, the algorithm computes dose using matrix multiplication with large matrices. For example, the effective radiological path length matrix has dimensions of the number of dose voxels by the number of sub-projections. Even if only one sub-projection per projection (51 total points), for a 256 × 256 × 200 voxel CT, this one matrix would contain 6.7 × 10<sup>8</sup> points, or 5.0 GiB of memory at double precision. 
 
+The third input argument may optionally include a MATLAB parallel pool object. See the following section for more information on this value. To not use parallel execution, the third input argument can be an empty matrix. It was decided to make this an input argument, rather than to create a parallel pool each time, to allow the parent to use the same parallel pool when executing multiple calculations (there is considerable overhead in creating and destroying parallel pools).
+
+All remaining optional input arguments are name/value pairs, where the even argument is a string name and the corresponding odd argument is the value. Each available setting, default value, and the value format is listed in Table 5. If not provided, the default values will be used.
+
 Since users are generally only interested in comparing the dose inside the patient, or in the high dose region, the memory requirements can be significantly reduced by reducing the dose volume. To keep this process automated, a feature was added to the `CheckTomoDose` function allowing users to pass a logical mask array (of the same size as the image), where ones indicate where dose should be calculated and zeros do not. The function then defines the dose volume to be the minimum rectangular cuboid that encompasses all ones in the mask. It should be noted that the `sub2ind` function used in `radpath` requires the size of the matrix to be identical in the IEC X and Z dimensions. This algorithm maintains that requirement, therefore, by defining the smallest square in these dimensions.
 
 To further reduce the dose volume size, a `downsample` factor was added to set the dose calculation voxel size in the IEC X and Z dimensions to be a scalar multiple of the image voxel sizes. A default value of 4 was used, equivalent to a <i>Coarse</i> dose calculation setting in the TomoTherapy TPS. Also similar to the TomoTherapy TPS, this factor was only applied in the axial dimensions. Although any scalar value can technically be used for `downsample`, using integers keeps the up-sampling process straightforward (nearest neighbor is used).
@@ -46,10 +50,6 @@ Table 4. Plan input argument required structure fields.
 | `plan.backField` | scalar | The effective back jaw position, in centimeters, at isocenter. The total field with is the absolute sum of frontField and backField. |
 | `plan.sinogram` | 64 by n matrix | Array of normalized planned fluence at each leaf and projection. The sinogram may be trimmed such that leading and trailing closed projections are not included, in which case startTrim should be greater than 1. |
 | `plan.pitch` | scalar | Plan pitch (unit-less), defined as the distance of couch travel divided by the field width (or absolute sum of `frontField` and `backField`) |
-
-The third input argument may optionally include a MATLAB parallel pool object. See the following section for more information on this value. To not use parallel execution, the third input argument can be an empty matrix. It was decided to make this an input argument, rather than to create a parallel pool each time, to allow the parent to use the same parallel pool when executing multiple calculations (there is considerable overhead in creating and destroying parallel pools).
-
-All remaining optional input arguments are name/value pairs, where the even argument is a string name and the corresponding odd argument is the value. Each available setting, default value, and the value format is listed in Table 5. If not provided, the default values will be used.
 
 ***
 
