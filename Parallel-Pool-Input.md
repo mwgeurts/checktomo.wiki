@@ -21,7 +21,7 @@ To validate this model, the MATLAB Profiler was run during an execution of a tes
 
 ![](https://github.com/mwgeurts/checktomo/blob/master/wiki/Figure2.png)
 
-The following table compares the calculation time for prostate and head & neck patients to those published by Thomas et al. 1 using the original code. Using Yuen’s t-test (α=0.2), the mean calculation times were statistically different for both prostate (μ=48 vs. 83 seconds, p<0.001, N = 135, 95% CI [-41 -28] sec) and head & neck (μ = 179 vs. 220 seconds, p<0.001, N = 341, 95% CI [-57 -24] sec). Clearly, the use of parallelization, more modern hardware, and reduced code complexity has made up for the increased number of calculation points. 
+The following table compares the calculation time for prostate and head & neck patients to those published by Thomas et al. <sup>[1](References)</sup> using the original code. Using Yuen’s t-test (α=0.2), the mean calculation times were statistically different for both prostate (μ=48 vs. 83 seconds, p<0.001, N = 135, 95% CI [-41 -28] sec) and head & neck (μ = 179 vs. 220 seconds, p<0.001, N = 341, 95% CI [-57 -24] sec). Clearly, the use of parallelization, more modern hardware, and reduced code complexity has made up for the increased number of calculation points. 
  
 |   | Thomas et al. <sup>[1](References)</sup> |  | Modified Code |  |
 |---|------------------------------------------|--|---------------|--|
