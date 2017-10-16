@@ -1,3 +1,5 @@
+The `image` input to `CheckTomoDose` is a MATLAB structure with the following required fields.
+
 | Field name | Format | Description |
 |------------|--------|-------------|
 | `image.data` | 3D matrix | A matrix of CT image numbers, where each value is the Hounsfield Units plus 1024. The value range should correspond to the IVDT field. The first dimension should correspond to the IEC X, the second to IEC Z, and the third to IEC Y 9 |
