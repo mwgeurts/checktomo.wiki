@@ -44,7 +44,7 @@ Table 1. Original application files. The first 12 characters from the SHA-1 chec
 
 ***
 
-Table 2. Modified application files. The most recent version can be downloaded from https://github.com/mwgeurts/checktomo 
+Table 2. Modified application files. The most recent version can be downloaded from https://github.com/mwgeurts/thomas_tomocalc 
 
 | File | Description |
 |------|-------------|
