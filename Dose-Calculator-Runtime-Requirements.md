@@ -42,15 +42,3 @@ Table 2. Plan input argument required structure fields.
 | `plan.sinogram` | 64 by n matrix | Array of normalized planned fluence at each leaf and projection. The sinogram may be trimmed such that leading and trailing closed projections are not included, in which case startTrim should be greater than 1. |
 | `plan.pitch` | scalar | Plan pitch (unit-less), defined as the distance of couch travel divided by the field width (or absolute sum of `frontField` and `backField`) |
 
-***
-
-Table 3. Optional input argument name/values.
-
-| Name | Default | Value |
-|------|---------|-------|
-| downsample | 4 | Scalar indicating the axial down-sampling factor. The dose resolution in the IEC X and Z dimensions will equal the image voxel width multiplied by this factor. The resolution in the IEC Y direction is always equal to the image (similar to the TomoTherapy TPS). |
-| reference_doserate | 8.5 | Scalar specifying the treatment system reference dose rate, in Gy per minute, at 1.5 cm depth along the beam central axis, 85 cm Source to Surface Distance (SSD) |
-| outside_body | 0 | Logical indicating whether to display dose calculated outside the body (1) or to truncate it to zero (0) |
-| density_threshold | 0.01 | Scalar specifying the density (in g/cm<sup>3</sup>) that the algorithm will use to determine the patient surface |
-| num_of_subprojections | 1 | Odd integers between 1 and 11 indicating how many points across each projection to compute dose. If left to 1, then the dose is computed from only the center of each projection.  |
-| mask | empty matrix | If not empty, a 3D logical array of the same size as the CT image. The algorithm will define the dose volume to encompass this region. |
