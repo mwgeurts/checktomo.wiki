@@ -6,3 +6,11 @@ To further reduce the dose volume size, a `downsample` factor was added to set t
 
 In addition, the `dose_from_sin` code was modified to cast all large ray tracing and dose calculation arrays as single precision. During the patient archive evaluation (discussed later), memory allocation was monitored to make sure that for all plans, the total MATLAB application memory would stay less than 3 GiB on a single thread and less than 7 GiB across four parallel threads.
 
+| Name | Default | Value |
+|------|---------|-------|
+| downsample | 4 | Scalar indicating the axial down-sampling factor. The dose resolution in the IEC X and Z dimensions will equal the image voxel width multiplied by this factor. The resolution in the IEC Y direction is always equal to the image (similar to the TomoTherapy TPS). |
+| reference_doserate | 8.5 | Scalar specifying the treatment system reference dose rate, in Gy per minute, at 1.5 cm depth along the beam central axis, 85 cm Source to Surface Distance (SSD) |
+| outside_body | 0 | Logical indicating whether to display dose calculated outside the body (1) or to truncate it to zero (0) |
+| density_threshold | 0.01 | Scalar specifying the density (in g/cm<sup>3</sup>) that the algorithm will use to determine the patient surface |
+| num_of_subprojections | 1 | Odd integers between 1 and 11 indicating how many points across each projection to compute dose. If left to 1, then the dose is computed from only the center of each projection.  |
+| mask | empty matrix | If not empty, a 3D logical array of the same size as the CT image. The algorithm will define the dose volume to encompass this region. |
