@@ -4,6 +4,7 @@
 * [[Changes from Original Tool]]
 * [[Installation and Use]]
 * [[Dose Calculator Runtime Requirements]]
+  * [[Image Input Format]]
   * [[Optional Inputs]]
 * [[Software Compatibility]]
 * [[Troubleshooting]]
