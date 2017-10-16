@@ -11,6 +11,3 @@ Upon successful completion, the `CheckTomoDose` function will return a dose stru
 
 Furthermore, the algorithm computes dose using matrix multiplication with large matrices. For example, the effective radiological path length matrix has dimensions of the number of dose voxels by the number of sub-projections. Even if only one sub-projection per projection (51 total points), for a 256 × 256 × 200 voxel CT, this one matrix would contain 6.7 × 10<sup>8</sup> points, or 5.0 GiB of memory at double precision. 
 
-The third input argument may optionally include a MATLAB parallel pool object. See the following section for more information on this value. To not use parallel execution, the third input argument can be an empty matrix. It was decided to make this an input argument, rather than to create a parallel pool each time, to allow the parent to use the same parallel pool when executing multiple calculations (there is considerable overhead in creating and destroying parallel pools).
-
-
