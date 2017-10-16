@@ -7,20 +7,11 @@ doseA = CheckTomoDose(image, planA);
 doseB = CheckTomoDose(planB);
 ```
 
-
 Upon successful completion, the `CheckTomoDose` function will return a dose structure, containing the fields `dose.data`, `dose.start`, `dose.width`, and `dose.dimensions`, using the same format as the image input structure. The size of `data`, and the `start`, `width`, and `dimensions` fields will all be identical to the provided CT image. Although such resampling not required, this makes this tool function equivalently to [other dose calculation engines](https://github.com/mwgeurts/tomo_extract), and the TomoTherapy TPS, which always computes dose across the entire image. This can be a problem, since the results in the original report are based on a 15 × 15 × 15 dose grid and default voxel size of 12 mm. While this may be sufficient for some plans (such as prostate plans), large pelvic or Cranio-Spinal Irradiation (CSI) plans are too large. 
 
 Furthermore, the algorithm computes dose using matrix multiplication with large matrices. For example, the effective radiological path length matrix has dimensions of the number of dose voxels by the number of sub-projections. Even if only one sub-projection per projection (51 total points), for a 256 × 256 × 200 voxel CT, this one matrix would contain 6.7 × 10<sup>8</sup> points, or 5.0 GiB of memory at double precision. 
 
 The third input argument may optionally include a MATLAB parallel pool object. See the following section for more information on this value. To not use parallel execution, the third input argument can be an empty matrix. It was decided to make this an input argument, rather than to create a parallel pool each time, to allow the parent to use the same parallel pool when executing multiple calculations (there is considerable overhead in creating and destroying parallel pools).
-
-All remaining optional input arguments are name/value pairs, where the even argument is a string name and the corresponding odd argument is the value. Each available setting, default value, and the value format is listed in Table 3. If not provided, the default values will be used.
-
-Since users are generally only interested in comparing the dose inside the patient, or in the high dose region, the memory requirements can be significantly reduced by reducing the dose volume. To keep this process automated, a feature was added to the `CheckTomoDose` function allowing users to pass a logical mask array (of the same size as the image), where ones indicate where dose should be calculated and zeros do not. The function then defines the dose volume to be the minimum rectangular cuboid that encompasses all ones in the mask. It should be noted that the `sub2ind` function used in `radpath` requires the size of the matrix to be identical in the IEC X and Z dimensions. This algorithm maintains that requirement, therefore, by defining the smallest square in these dimensions.
-
-To further reduce the dose volume size, a `downsample` factor was added to set the dose calculation voxel size in the IEC X and Z dimensions to be a scalar multiple of the image voxel sizes. A default value of 4 was used, equivalent to a <i>Coarse</i> dose calculation setting in the TomoTherapy TPS. Also similar to the TomoTherapy TPS, this factor was only applied in the axial dimensions. Although any scalar value can technically be used for `downsample`, using integers keeps the up-sampling process straightforward (nearest neighbor is used).
-
-In addition, the `dose_from_sin` code was modified to cast all large ray tracing and dose calculation arrays as single precision. During the patient archive evaluation (discussed later), memory allocation was monitored to make sure that for all plans, the total MATLAB application memory would stay less than 3 GiB on a single thread and less than 7 GiB across four parallel threads.
 
 ***
 
