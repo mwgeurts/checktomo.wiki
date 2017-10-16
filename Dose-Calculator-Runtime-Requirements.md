@@ -1,6 +1,6 @@
 In order to make the `CheckTomoDose` dose calculation function compatible with existing tools, the function must be capable of loading image and plan information from MATLAB variables passed to the function. Similarly, `CheckTomoDose` must return the calculated dose volume in a format expected by the parent function with no user interaction. Finally, all optional calculation settings must be set through the input variables.
 
-Since all existing UW tools use a standard plan and image format, the `CheckTomoDose` function was modified to accept that format as its first two input arguments. The `image` variable, is defined as a MATLAB structure with minimum required structure fields listed in Table 3. The `plan` variable is also a MATLAB structure with fields listed in Table 4. The `image` structure is stored persistently, such that after the first execution of `CheckTomoDose`, the function may be called with only the plan input argument:
+Since all existing UW tools use a standard plan and image format, the `CheckTomoDose` function was modified to accept that format as its first two input arguments. The `image` variable, is defined as a MATLAB structure with minimum required structure fields listed in Table 1. The `plan` variable is also a MATLAB structure with fields listed in Table 2. The `image` structure is stored persistently, such that after the first execution of `CheckTomoDose`, the function may be called with only the plan input argument:
 
 ```matlab
 doseA = CheckTomoDose(image, planA);
@@ -14,7 +14,7 @@ Furthermore, the algorithm computes dose using matrix multiplication with large 
 
 The third input argument may optionally include a MATLAB parallel pool object. See the following section for more information on this value. To not use parallel execution, the third input argument can be an empty matrix. It was decided to make this an input argument, rather than to create a parallel pool each time, to allow the parent to use the same parallel pool when executing multiple calculations (there is considerable overhead in creating and destroying parallel pools).
 
-All remaining optional input arguments are name/value pairs, where the even argument is a string name and the corresponding odd argument is the value. Each available setting, default value, and the value format is listed in Table 5. If not provided, the default values will be used.
+All remaining optional input arguments are name/value pairs, where the even argument is a string name and the corresponding odd argument is the value. Each available setting, default value, and the value format is listed in Table 3. If not provided, the default values will be used.
 
 Since users are generally only interested in comparing the dose inside the patient, or in the high dose region, the memory requirements can be significantly reduced by reducing the dose volume. To keep this process automated, a feature was added to the `CheckTomoDose` function allowing users to pass a logical mask array (of the same size as the image), where ones indicate where dose should be calculated and zeros do not. The function then defines the dose volume to be the minimum rectangular cuboid that encompasses all ones in the mask. It should be noted that the `sub2ind` function used in `radpath` requires the size of the matrix to be identical in the IEC X and Z dimensions. This algorithm maintains that requirement, therefore, by defining the smallest square in these dimensions.
 
@@ -24,7 +24,7 @@ In addition, the `dose_from_sin` code was modified to cast all large ray tracing
 
 ***
 
-Table 3. Image input argument required structure fields.
+Table 1. Image input argument required structure fields.
 
 | Field name | Format | Description |
 |------------|--------|-------------|
@@ -36,7 +36,7 @@ Table 3. Image input argument required structure fields.
 
 ***
 
-Table 4. Plan input argument required structure fields.
+Table 2. Plan input argument required structure fields.
 
 | Field name | Format | Description |
 |------------|--------|-------------|
@@ -53,7 +53,7 @@ Table 4. Plan input argument required structure fields.
 
 ***
 
-Table 5. Optional input argument name/values.
+Table 3. Optional input argument name/values.
 
 | Name | Default | Value |
 |------|---------|-------|
