@@ -3,7 +3,7 @@
 * [[Home]]
 * [[Changes from Original Tool]]
 * [[Installation and Use]]
-* [[Dose Calculator Runtime Requirements]]
+* [[Dose Calculator Inputs]]
   * [[Image Input Format]]
   * [[Plan Input Format]]
   * [[Optional Inputs]]
