@@ -5,3 +5,4 @@
 * [[Installation and Use]]
 * [[Software Compatibility]]
 * [[Troubleshooting]]
+* [[References]]
