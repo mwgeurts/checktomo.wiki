@@ -23,11 +23,11 @@ To validate this model, the MATLAB Profiler was run during an execution of a tes
 
 The following table compares the calculation time for prostate and head & neck patients to those published by Thomas et al. <sup>[1](References)</sup> using the original code. Using Yuen’s t-test (α=0.2), the mean calculation times were statistically different for both prostate (μ=48 vs. 83 seconds, p<0.001, N = 135, 95% CI [-41 -28] sec) and head & neck (μ = 179 vs. 220 seconds, p<0.001, N = 341, 95% CI [-57 -24] sec). Clearly, the use of parallelization, more modern hardware, and reduced code complexity has made up for the increased number of calculation points. 
  
-|   | Thomas et al.<sup>[1](References)</sup> |  | Modified Code |  |
-|---|-----------------------------------------|--|---------------|--|
+|   | Thomas et al. |  | Modified Code |  |
+|---|---------------|--|---------------|--|
 | Plan Type | Prostate | H&N | Prostate | H&N |
 | Calculation Time (sec) | 83 | 220 | 48 [41 55] | 179 [163 196] |
-| Calculation Points | 3.4 x 103 | 3.4 x 103 | 1.9 [1.7 2.2] x 105 | 1.9 [1.7 2.0] x 105 |
+| Calculation Points | 3.4x10<sup>3</sup> | 3.4x10<sup>3</sup> | 1.9 [1.7 2.2]x10<sup>5</sup> | 1.9 [1.7 2.0]x10<sup>5</sup> |
 | Axial Voxel Size (mm) | 15 | 15 | 7.8 | 7.8  |
 | IEC Y Voxel Size (mm) | 15 | 15 | 2.5 | 2.5  |
 | Parallel Threads | 1 | 1 | 4 | 4 |
